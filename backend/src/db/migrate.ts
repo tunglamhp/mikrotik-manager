@@ -2243,15 +2243,16 @@ const DEFAULT_SETTINGS = [
   { key: 'config_health_interval_min', value: 60 },
   // Geocoding and map tiles are third-party requests that also disclose device
   // locations. Off-switch for isolated networks (issue #106).
-  { key: 'maps_enabled', value: true },
+  { key: 'maps_enabled', value: false },
   // Dark Site Mode: every other feature that reaches the internet. All on by
   // default; an isolated site turns off what it needs to (#159).
-  { key: 'update_check_enabled', value: true },
-  { key: 'device_update_check_enabled', value: true },
-  { key: 'firmware_changelog_enabled', value: true },
-  { key: 'oui_download_enabled', value: true },
-  { key: 'asn_download_enabled', value: true },
-  { key: 'docs_link_enabled', value: true },
+  { key: 'update_check_enabled', value: false },
+  { key: 'device_update_check_enabled', value: false },
+  { key: 'firmware_changelog_enabled', value: false },
+  { key: 'oui_download_enabled', value: false },
+  { key: 'asn_download_enabled', value: false },
+  { key: 'docs_link_enabled', value: false },
+  { key: 'cve_feed_enabled', value: false },
 ];
 
 export async function runMigrations(): Promise<void> {

@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import morgan from 'morgan';
 import { createServer } from 'http';
+import { join } from 'path';
 import { Server as SocketServer } from 'socket.io';
 import { Client as SshClient } from 'ssh2';
 import { resolveAuth, type SshExecDevice } from './services/sshExec';
@@ -546,6 +547,20 @@ app.use('/api/platform-backup', platformBackupRoutes);
 app.use('/api/device-certs', deviceCertsRoutes);
 app.use('/api/security/cves', cveRoutes);
 
+// ─── Portable frontend (no nginx needed) ─────────────────────────────────────
+// Set FRONTEND_DIST to the built frontend/ directory to serve the SPA from the
+// same origin as the API. API and socket.io paths are left alone.
+const FRONTEND_DIST = process.env.FRONTEND_DIST;
+if (FRONTEND_DIST) {
+  app.use(express.static(FRONTEND_DIST));
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api') && !req.path.startsWith('/socket.io')) {
+      res.sendFile(join(FRONTEND_DIST, 'index.html'));
+      return;
+    }
+    next();
+  });
+}
 // ─── Error Handler ────────────────────────────────────────────────────────────
 app.use(errorHandler);
 
